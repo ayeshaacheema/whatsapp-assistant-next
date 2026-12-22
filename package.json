@@ -1,0 +1,28 @@
+{
+  "name": "whatsapp-assistant-next",
+  "version": "2.0.0",
+  "description": "AWT Assignment 4: the Assignment 3 WhatsApp business assistant as a Next.js app, with security mitigations",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "typescript": "^6.0.3"
+  }
+}

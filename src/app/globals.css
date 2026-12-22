@@ -1,0 +1,29 @@
+:root { --bg:#efeae2; --me:#d9fdd3; --bot:#fff; --ink:#111b21; --muted:#54656f; --accent:#0b7a5c; --danger:#b3261e; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, "Segoe UI", sans-serif; color:var(--ink); background:#d1d7db; }
+.layout { display:flex; gap:16px; padding:16px; height:100vh; }
+.phone { width:420px; max-width:100%; display:flex; flex-direction:column; background:var(--bg); border-radius:12px; overflow:hidden; box-shadow:0 2px 12px #0002; }
+.phone header { background:var(--accent); color:#fff; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.phone header b { display:block; } .phone header small { opacity:.9; }
+.phone header button { background:transparent; color:#fff; border:1px solid #fff8; border-radius:6px; padding:4px 8px; cursor:pointer; }
+.chat { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:6px; }
+.msg { max-width:85%; padding:8px 10px; border-radius:8px; white-space:pre-wrap; line-height:1.35; font-size:14px; box-shadow:0 1px 1px #0001; }
+.me { align-self:flex-end; background:var(--me); } .bot { align-self:flex-start; background:var(--bot); }
+.meta { font-size:11px; color:var(--muted); margin-top:4px; display:flex; gap:8px; align-items:center; }
+.meta button { font-size:11px; border:0; background:none; color:var(--accent); cursor:pointer; padding:0; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#f0f2f5; }
+.chips button { font-size:12px; border:1px solid #c9d1d6; background:#fff; border-radius:14px; padding:4px 10px; cursor:pointer; }
+.composer { display:flex; gap:6px; padding:8px; background:#f0f2f5; }
+.composer input { flex:1; padding:10px 12px; border-radius:20px; border:1px solid #c9d1d6; font-size:14px; }
+.btn { border:0; border-radius:50%; width:42px; height:42px; background:var(--accent); color:#fff; font-size:18px; cursor:pointer; }
+.btn.rec { background:#c62828; }
+aside { flex:1; background:#fff; border-radius:12px; padding:16px; overflow:auto; font-size:13px; }
+table { border-collapse:collapse; width:100%; margin-bottom:16px; } th,td { border-bottom:1px solid #e5e7eb; padding:4px 6px; text-align:left; }
+h3 { margin:8px 0; font-size:14px; }
+.error { color:var(--danger); }
+.login { max-width:380px; margin:10vh auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 2px 12px #0002; display:flex; flex-direction:column; gap:12px; }
+.login h1 { margin:0; font-size:20px; color:var(--accent); }
+.login label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); }
+.login input { padding:10px 12px; border-radius:8px; border:1px solid #c9d1d6; font-size:14px; }
+.login button { padding:10px; border:0; border-radius:8px; background:var(--accent); color:#fff; font-size:15px; cursor:pointer; }
+.login p { margin:0; font-size:12px; color:var(--muted); }
