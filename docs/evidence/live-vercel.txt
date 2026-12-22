@@ -1,0 +1,20 @@
+# Checks against the live deployment, 22 Dec 2026
+$ curl -i https://whatsapp-assistant-next.vercel.app/api/debug/923001234567
+HTTP/1.1 401 Unauthorized
+{"error":"Login required"}
+
+$ curl -D - --cookie 'dukaan_session=…' https://whatsapp-assistant-next.vercel.app/
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-N2Ni…'
+  'strict-dynamic'; … object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+
+$ curl -i -X POST https://whatsapp-assistant-next.vercel.app/api/simulate/text \
+    --cookie 'dukaan_session=…' -d '{"from":"923339876543","text":"hi"}'
+HTTP/1.1 400 Bad Request
+{"error":"Invalid request","issues":[{"path":"","message":"Unrecognized key: \"from\""}]}
+
+Session cookie set by the login: HttpOnly, Secure = TRUE (HTTPS on Vercel)
