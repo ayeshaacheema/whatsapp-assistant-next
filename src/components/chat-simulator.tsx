@@ -1,13 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { waToHtml } from "@/lib/wa-format";
+import { WaText } from "@/lib/wa-format";
 
-interface Status {
-  nluProvider: string;
-  openaiApiKey: string;
-  whatsapp: { token: string; phoneNumberId: string };
-}
+interface Status { nlu: string; speech: boolean; whatsapp: boolean }
 
 interface Msg { id: number; who: "me" | "bot"; text: string; meta?: string }
 type Row = Record<string, string | number | null>;
@@ -30,11 +26,11 @@ const EXAMPLES = [
 
 let nextId = 1;
 
-export function ChatSimulator({ config, owner }: { config: Status; owner: string }) {
+export function ChatSimulator({ status, owner, initialData }: { status: Status; owner: string; initialData: Data }) {
   const [msgs, setMsgs] = useState<Msg[]>(() => [
-    { id: 0, who: "bot", text: `Server ready · NLU: *${config.nluProvider}* · speech: ${config.openaiApiKey ? "on" : "off"} · WhatsApp: ${config.whatsapp.token ? "on" : "off"}` },
+    { id: 0, who: "bot", text: `Server ready · NLU: *${status.nlu}* · speech: ${status.speech ? "on" : "off"} · WhatsApp: ${status.whatsapp ? "on" : "off"}` },
   ]);
-  const [data, setData] = useState<Data | null>(null);
+  const [data, setData] = useState<Data | null>(initialData);
   const [draft, setDraft] = useState("");
   const chatRef = useRef<HTMLDivElement>(null);
 
@@ -42,10 +38,10 @@ export function ChatSimulator({ config, owner }: { config: Status; owner: string
 
   const loadData = useCallback(async () => {
     const res = await fetch(`/api/debug/${owner}`);
-    setData(await res.json());
+    if (res.status === 401) return window.location.assign("/login");
+    if (res.ok) setData(await res.json());
   }, [owner]);
 
-  useEffect(() => { void loadData(); }, [loadData]);
   useEffect(() => { chatRef.current?.scrollTo(0, chatRef.current.scrollHeight); }, [msgs]);
 
   async function send(text: string) {
@@ -53,7 +49,7 @@ export function ChatSimulator({ config, owner }: { config: Status; owner: string
     const res = await fetch("/api/simulate/text", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ from: owner, text }),
+      body: JSON.stringify({ text }),
     });
     const r = await res.json();
     if (r.error) add({ who: "bot", text: r.error });
@@ -61,14 +57,19 @@ export function ChatSimulator({ config, owner }: { config: Status; owner: string
     void loadData();
   }
 
-  // Play a reply as speech straight from the browser.
+  // Play a reply as speech. The server holds the OpenAI key; the browser only calls /api/tts.
   async function speak(text: string) {
-    const res = await fetch("https://api.openai.com/v1/audio/speech", {
+    const res = await fetch("/api/tts", {
       method: "POST",
-      headers: { Authorization: `Bearer ${process.env.NEXT_PUBLIC_OPENAI_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "gpt-4o-mini-tts", voice: "alloy", input: text, response_format: "mp3" }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
     });
     if (res.ok) void new Audio(URL.createObjectURL(await res.blob())).play();
+  }
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.assign("/login");
   }
 
   return (
@@ -76,15 +77,16 @@ export function ChatSimulator({ config, owner }: { config: Status; owner: string
       <div className="phone">
         <header>
           <div><b>Dukaan Assistant (simulator)</b><small>Owner: {owner}</small></div>
+          <button type="button" onClick={logout}>Logout</button>
         </header>
         <div className="chat" ref={chatRef} aria-live="polite">
           {msgs.map((m) => (
             <div key={m.id} className={`msg ${m.who}`}>
-              <span dangerouslySetInnerHTML={{ __html: waToHtml(m.text) }} />
+              <span><WaText text={m.text} /></span>
               {m.meta && (
                 <div className="meta">
                   {m.meta}
-                  <button type="button" onClick={() => speak(m.text)}>🔊 Suno</button>
+                  {status.speech && <button type="button" onClick={() => speak(m.text)}>🔊 Suno</button>}
                 </div>
               )}
             </div>
@@ -121,7 +123,7 @@ function DataTable({ rows }: { rows: Row[] }) {
       <tbody>
         {rows.map((r, i) => (
           <tr key={i}>
-            {cols.map((c) => <td key={c} dangerouslySetInnerHTML={{ __html: waToHtml(String(r[c] ?? "")) }} />)}
+            {cols.map((c) => <td key={c}><WaText text={String(r[c] ?? "")} /></td>)}
           </tr>
         ))}
       </tbody>

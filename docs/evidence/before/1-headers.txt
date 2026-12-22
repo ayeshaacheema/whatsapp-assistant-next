@@ -1,0 +1,19 @@
+# 1. Response headers of the page
+$ curl -sS -o /dev/null -D - http://localhost:3100/
+HTTP/1.1 200 OK
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+X-Powered-By: Next.js
+Cache-Control: s-maxage=31536000
+ETag: "f8z05mytes5uq"
+Content-Type: text/html; charset=utf-8
+Content-Length: 7595
+Date: Tue, 22 Dec 2026 11:04:22 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+

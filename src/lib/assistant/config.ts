@@ -1,3 +1,5 @@
+import "server-only";
+
 // Next.js loads .env / .env.local itself, so no manual loading here.
 const env = process.env;
 

@@ -23,6 +23,7 @@ interface WaMessage {
 
 // 2) Incoming messages. Acknowledge immediately (Meta retries slow webhooks), work after the response.
 export async function POST(req: Request) {
+  if (Number(req.headers.get("content-length") ?? 0) > 1_000_000) return new Response(null, { status: 413 });
   const raw = Buffer.from(await req.arrayBuffer());
   if (!verifySignature(raw, req.headers.get("x-hub-signature-256") ?? undefined)) return new Response(null, { status: 401 });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

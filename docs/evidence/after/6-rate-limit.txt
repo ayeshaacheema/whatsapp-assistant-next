@@ -1,0 +1,23 @@
+# 6. 15 requests in a row to /api/simulate/text (each one can call the paid Claude API)
+$ for i in $(seq 1 15); do curl -s -o /dev/null -w '%{http_code} ' -X POST http://localhost:3100/api/simulate/text -d '{"text":"Aaj ka hisaab batao"}'; done
+200 200 200 200 200 429 429 429 429 429 429 429 429 429 429 
+
+# Last response in full
+$ curl -sS -i -X POST http://localhost:3100/api/simulate/text -H Content-Type: application/json -H Origin: http://localhost:3100 -d {"text":"Aaj ka hisaab batao"}
+HTTP/1.1 429 Too Many Requests
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
+Cross-Origin-Opener-Policy: same-origin
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+retry-after: 56
+Date: Tue, 22 Dec 2026 11:19:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Too many requests, thoda ruk kar dobara koshish karein","retryAfter":56}
+

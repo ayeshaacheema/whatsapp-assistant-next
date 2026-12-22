@@ -1,0 +1,7 @@
+# 4e. Browser test (headless Chrome, puppeteer) of the login flow
+landed on http://localhost:3100/login            <- proxy.ts redirect, no session cookie
+wrong PIN message: Phone ya PIN ghalat hai       <- 401, same message for unknown phone
+after login http://localhost:3100/
+cookie flags: [{"name":"dukaan_session","httpOnly":true,"sameSite":"Lax","secure":false}]
+document.cookie in page: ""                      <- JavaScript cannot read the session
+(secure is false only on http://localhost because ALLOW_INSECURE_COOKIE=1; on Vercel it is true)

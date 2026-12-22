@@ -1,0 +1,72 @@
+# 4a. Shop data of owner 923001234567 requested WITHOUT any credentials
+$ curl -sS -i http://localhost:3100/api/debug/923001234567
+HTTP/1.1 401 Unauthorized
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
+Cross-Origin-Opener-Policy: same-origin
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+Date: Tue, 22 Dec 2026 11:19:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Login required"}
+
+# 4b. Attacker writes a fake sale into owner 923001234567's books by choosing 'from'
+$ curl -sS -i -X POST http://localhost:3100/api/simulate/text -H Content-Type: application/json -d {"from":"923001234567","text":"Ali ne 500 rupay wapas diye"}
+HTTP/1.1 401 Unauthorized
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
+Cross-Origin-Opener-Policy: same-origin
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+Date: Tue, 22 Dec 2026 11:19:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Login required"}
+
+# 4c. Owner 923339876543 is logged in (valid session cookie) and asks for owner 923001234567's shop
+$ curl -sS -i --cookie 'dukaan_session=<session of 923339876543>' http://localhost:3100/api/debug/923001234567
+HTTP/1.1 403 Forbidden
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
+Cross-Origin-Opener-Policy: same-origin
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+Date: Tue, 22 Dec 2026 11:19:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"You can only view your own shop"}
+
+# 4d. Cross-site POST (Origin: https://evil.example) with a valid session cookie
+$ curl -sS -i --cookie 'dukaan_session=<valid>' -H 'Origin: https://evil.example' -X POST http://localhost:3100/api/simulate/text -d '{"text":"Bilal ko 2000 de diye"}'
+HTTP/1.1 403 Forbidden
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)
+Cross-Origin-Opener-Policy: same-origin
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+Date: Tue, 22 Dec 2026 11:19:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Cross-site request refused"}
+

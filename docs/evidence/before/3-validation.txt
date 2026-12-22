@@ -1,0 +1,24 @@
+# 3a. 'from' is an object instead of a phone number, text is 21,000 characters
+$ curl -sS -i -X POST http://localhost:3100/api/simulate/text -H 'Content-Type: application/json' -d '{"from":{"$ne":null},"text":"cheeni cheeni ... (3000 times)"}' | head -c 600
+HTTP/1.1 200 OK
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+Date: Tue, 22 Dec 2026 11:04:23 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"transcript":"cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni cheeni che
+
+# 3b. Malformed JSON body
+$ curl -sS -i -X POST http://localhost:3100/api/simulate/text -H Content-Type: application/json -d {"text": "aaj ka hisaab
+HTTP/1.1 500 Internal Server Error
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+Date: Tue, 22 Dec 2026 11:04:23 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Unterminated string in JSON at position 23 (line 1 column 24)","stack":"SyntaxError: Unterminated string in JSON at position 23 (line 1 column 24)\n    at JSON.parse (<anonymous>)\n    at parseJSONFromBytes (node:internal/deps/undici/undici:5738:19)\n    at successSteps (node:internal/deps/undici/undici:5719:27)\n    at fullyReadBody (node:internal/deps/undici/undici:4609:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async consumeBody (node:internal/deps/undici/undici:5728:7)\n    at async C:\\Users\\HP\\OneDrive\\Documents\\Desktop\\AWT_ASSIGNMENT_03\\FA23-BCS-023_AWT_04\\whatsapp-assistant-next\\.next\\server\\chunks\\_0qy0c-uqfgbzs._.js:1:6551\n    at async r5.renderToResponse (C:\\Users\\HP\\OneDrive\\Documents\\Desktop\\AWT_ASSIGNMENT_03\\FA23-BCS-023_AWT_04\\whatsapp-assistant-next\\node_modules\\next\\dist\\compiled\\next-server\\app-route-turbo.runtime.prod.js:5:17069)\n    at async r5.executeRequest (C:\\Users\\HP\\OneDrive\\Documents\\Desktop\\AWT_ASSIGNMENT_03\\FA23-BCS-023_AWT_04\\whatsapp-assistant-next\\node_modules\\next\\dist\\compiled\\next-server\\app-route-turbo.runtime.prod.js:5:20226)\n    at async _ (C:\\Users\\HP\\OneDrive\\Documents\\Desktop\\AWT_ASSIGNMENT_03\\FA23-BCS-023_AWT_04\\whatsapp-assistant-next\\.next\\server\\chunks\\_0qy0c-uqfgbzs._.js:1:3120)"}
+

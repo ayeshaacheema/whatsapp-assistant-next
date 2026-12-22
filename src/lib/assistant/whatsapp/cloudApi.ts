@@ -64,7 +64,8 @@ async function post(url: string, body: unknown) {
 
 /** Verify Meta's X-Hub-Signature-256 header against the raw request body. */
 export function verifySignature(rawBody: Buffer, header: string | undefined): boolean {
-  if (!config.whatsapp.appSecret) return true; // not configured (local dev)
+  // Fail closed: without the app secret, only local development accepts unsigned calls.
+  if (!config.whatsapp.appSecret) return process.env.NODE_ENV !== "production";
   if (!header?.startsWith("sha256=")) return false;
   const expected = crypto.createHmac("sha256", config.whatsapp.appSecret).update(rawBody).digest("hex");
   const a = Buffer.from(header.slice(7), "hex");

@@ -1,0 +1,16 @@
+# 6. 15 requests in a row to /api/simulate/text (each one can call the paid Claude API)
+$ for i in $(seq 1 15); do curl -s -o /dev/null -w '%{http_code} ' -X POST http://localhost:3100/api/simulate/text -d '{"text":"Aaj ka hisaab batao"}'; done
+200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 
+
+# Last response in full
+$ curl -sS -i -X POST http://localhost:3100/api/simulate/text -H Content-Type: application/json -H Origin: http://localhost:3100 -d {"text":"Aaj ka hisaab batao"}
+HTTP/1.1 200 OK
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+content-type: application/json
+Date: Tue, 22 Dec 2026 11:04:25 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"transcript":"Aaj ka hisaab batao","text":"📊 Aaj ka hisaab:\n• Sale: Rs 0 (0 entries)\n• Khareedari: Rs 0\n• Kharchay: Rs 0\n• Wusooli: Rs 0, Adaigi: Rs 0\n• Munafa (kharche nikal kar): Rs 0\n• Galle mein naqad: Rs 0","intent":{"intent":"query_report","language":"roman_urdu","product":null,"quantity":null,"unit":null,"unit_price":null,"total_amount":null,"party_name":null,"payment_mode":null,"expense_category":null,"stock_mode":null,"report_period":"today","report_type":"summary","confidence":0.85,"parser":"rules"},"outcome":{"status":"info","message":"📊 Aaj ka hisaab:\n• Sale: Rs 0 (0 entries)\n• Khareedari: Rs 0\n• Kharchay: Rs 0\n• Wusooli: Rs 0, Adaigi: Rs 0\n• Munafa (kharche nikal kar): Rs 0\n• Galle mein naqad: Rs 0"}}
+

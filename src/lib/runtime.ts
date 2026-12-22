@@ -1,3 +1,5 @@
+import "server-only";
+
 import { openDatabase, type DB } from "./assistant/db/database";
 import { Assistant } from "./assistant/assistant";
 import { config } from "./assistant/config";
